@@ -8,6 +8,8 @@ const logger = require("./config/logger");
 const db = require("./config/db");
 const app = express();
 const PORT = process.env.PORT || 3000;
+// Enable trust proxy so Express reads X-Forwarded-Proto
+app.set("trust proxy", true);
 
 // Logging
 //app.use(morgan("combined", { stream: logger.stream }));
