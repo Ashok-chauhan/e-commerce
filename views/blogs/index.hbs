@@ -1,0 +1,71 @@
+
+<div class="row justify-content-center">
+<div class="col-md-8">
+<h1>
+    {{#if currentCategory}}
+        {{currentCategory.name}}
+    {{else}}
+        Swagly Beauty Blog
+    {{/if}}
+</h1>
+
+<p>Discover beauty tips, lip care guides and makeup advice.</p>
+
+<nav aria-label="Blog categories">
+    <a href="/blogs" class="btn btn-secondary btn-sm">All Articles</a>
+    {{#each categories}}
+        <a href="/blogs/category/{{this.slug}}" class="btn btn-warning btn-sm">{{this.name}}</a>
+    {{/each}}
+</nav>
+
+<div class="blog-grid">
+    {{#each blogs}}
+        <article class="blog-card">
+            {{#if this.featured_image}}
+                <a href="/blogs/{{this.slug}}">
+                    <img
+                        src="{{this.featured_image}}"
+                        alt="{{this.image_alt}}"
+                        loading="lazy"
+                        width="600"
+                        height="400">
+                </a>
+            {{/if}}
+
+            {{#if this.category_name}}
+                <p>
+                    <a href="/blogs/category/{{this.category_slug}}" class="btn btn-warning btn-sm">
+                        {{this.category_name}}
+                    </a>
+                </p>
+            {{/if}}
+
+            <h2>
+                <a href="/blogs/{{this.slug}}">{{this.title}}</a>
+            </h2>
+
+            <p>{{this.excerpt}}</p>
+
+            <a href="/blogs/{{this.slug}}">Read More</a>
+        </article>
+    {{else}}
+        <p>No articles have been published yet.</p>
+    {{/each}}
+</div>
+
+{{#if (gt totalPages 1)}}
+    <nav aria-label="Blog pagination">
+        {{#if (gt currentPage 1)}}
+            <a href="?page={{subtract currentPage 1}}">Previous</a>
+        {{/if}}
+
+        <span>Page {{currentPage}} of {{totalPages}}</span>
+
+        {{#if (lt currentPage totalPages)}}
+            <a href="?page={{add currentPage 1}}">Next</a>
+        {{/if}}
+    </nav>
+{{/if}}
+
+</div>
+</div>

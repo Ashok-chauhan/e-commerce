@@ -1,0 +1,58 @@
+# Blog Management
+
+<a href="/admin/blogs/create">+ Create New Blog</a>
+
+{{#if success}}
+<p>Operation completed: {{success}}</p>
+{{/if}}
+
+<form method="GET" action="/admin/blogs">
+    <input type="text" name="search" value="{{search}}" placeholder="Search blogs">
+
+    <select name="status">
+        <option value="">All statuses</option>
+        <option value="draft">Draft</option>
+        <option value="published">Published</option>
+    </select>
+
+    <button type="submit">Search</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Published</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each blogs}}
+        <tr>
+            <td>{{this.title}}</td>
+            <td>{{this.category_name}}</td>
+            <td>{{this.status}}</td>
+            <td>{{this.published_at}}</td>
+            <td>
+                <a href="/admin/blogs/{{this.id}}/edit">Edit</a>
+
+                {{#if (eq this.status "published")}}
+                <a href="/blogs/{{this.slug}}" target="_blank" rel="noopener">View</a>
+                {{/if}}
+
+                <form method="POST"
+                      action="/admin/blogs/{{this.id}}/delete"
+                      onsubmit="return confirm('Delete this blog?');">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {{else}}
+        <tr>
+            <td colspan="5">No blogs found.</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

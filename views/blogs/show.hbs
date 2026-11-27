@@ -1,0 +1,52 @@
+
+<div class="row justify-content-center">
+<div class="col-md-8">
+
+<article class="blog-article">
+    {{#if blog.category_name}}
+        <p>
+            <a href="/blogs/category/{{blog.category_slug}}" class="btn btn-warning btn-sm mt-2">
+                {{blog.category_name}}
+            </a>
+        </p>
+    {{/if}}
+
+    <h1>{{blog.title}}</h1>
+
+    <p>
+        By {{blog.author_name}}
+        {{#if blog.published_at}}
+            | <time datetime="{{blog.published_at}}" >
+                {{blog.published_at}}
+            </time>
+        {{/if}}
+    </p>
+
+    {{#if blog.featured_image}}
+        <img
+            src="{{blog.featured_image}}"
+            alt="{{blog.image_alt}}"
+            width="1200"
+            height="800"
+            fetchpriority="high">
+    {{/if}}
+
+    {{#if blog.excerpt}}
+        <p>{{blog.excerpt}}</p>
+    {{/if}}
+
+    <div class="blog-content">
+        {{{blog.content}}}
+    </div>
+
+    <hr>
+
+    <a href="/blogs" class="btn btn-warning btn-sm">Back to Blog</a>
+</article>
+
+<script type="application/ld+json">
+    {{{jsonLd}}}
+</script>
+
+</div>
+</div>

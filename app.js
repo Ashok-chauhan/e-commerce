@@ -11,6 +11,10 @@ const PORT = process.env.PORT || 3000;
 // Enable trust proxy so Express reads X-Forwarded-Proto
 app.set("trust proxy", true);
 
+// blog
+const blogRoutes = require("./routes/blogRoutes");
+const adminBlogRoutes = require("./routes/adminBlogRoutes");
+
 // Logging
 //app.use(morgan("combined", { stream: logger.stream }));
 
@@ -29,6 +33,10 @@ app.engine(
         return a === b ? options.fn(this) : options.inverse(this);
       },
       eq: (a, b) => a == b,
+      gt: (a, b) => Number(a) > Number(b),
+      lt: (a, b) => Number(a) < Number(b),
+      add: (a, b) => Number(a) + Number(b),
+      subtract: (a, b) => Number(a) - Number(b),
     },
   }),
 );
@@ -89,6 +97,10 @@ app.use("/", require("./routes/user"));
 app.use("/checkout", require("./routes/payment"));
 app.use("/admin", require("./routes/admin"));
 app.use("/api", require("./routes/api"));
+
+//blogs
+app.use("/blogs", blogRoutes);
+app.use("/admin/blogs", adminBlogRoutes);
 // Error Handling
 //#app.use(require("./middlewares/errorHandler"));
 

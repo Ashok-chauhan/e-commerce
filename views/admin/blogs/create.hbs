@@ -1,0 +1,91 @@
+
+<div class="row justify-content-center">
+<div  class="col-md-8">
+<h1>Create Blog</h1>
+
+{{#if error}}
+    <p class="error">{{error}}</p>
+{{/if}}
+
+<form method="POST" action="/admin/blogs">
+ <div class="form-group">
+    <label>Title</label>
+    <input type="text" class="form-control" name="title"  required maxlength="255">
+ </div>
+  <div class="form-group">
+
+    <label>Slug (optional)</label>
+    <input type="text" class="form-control" name="slug" value="{{blog.slug}}" placeholder="how-to-choose-lip-tint">
+  </div>
+
+ 
+  <div class="form-group">
+    <label for="category_id">Category</label>
+    <select class="form-control" name="category_id" id="category_id" >
+        <option value="">No category</option>
+        {{#each categories}}
+            <option value="{{this.id}}"
+                {{#if (eq this.id ../blog.category_id)}}selected{{/if}}>
+                {{this.name}}
+            </option>
+        {{/each}}
+    </select>
+ </div>
+  <div class="form-group">
+    <label>Excerpt</label>
+    <textarea name="excerpt" class="form-control" rows="4">{{blog.excerpt}}</textarea>
+ </div>
+
+  <div class="form-group">
+
+    <label>Content (HTML)</label>
+    <textarea name="content" class="form-control" rows="10" required>{{blog.content}}</textarea>
+    </div>
+
+
+     <div class="form-group">
+
+    <label>Featured Image URL</label>
+    <input type="url" class="form-control" name="featured_image" value="{{blog.featured_image}}"
+           placeholder="https://swagly.in/images/blog/example.webp">
+    </div>
+     <div class="form-group">
+            <label>Image Alt Text</label>
+    <input type="text" class="form-control" name="image_alt" value="{{blog.image_alt}}">
+    </div>
+
+     <div class="form-group">
+
+    <label>SEO Title</label>
+    <input type="text" class="form-control" name="meta_title" value="{{blog.meta_title}}" maxlength="255">
+    </div>
+
+     <div class="form-group">
+
+    <label>SEO Description</label>
+    <textarea name="meta_description" class="form-control" rows="3" maxlength="320">{{blog.meta_description}}</textarea>
+    </div>
+    
+     <div class="form-group">
+
+    <label>Author</label>
+    <input type="text" class="form-control" name="author_name" value="{{blog.author_name}}" maxlength="100">
+    </div>
+
+     <div class="form-group">
+
+    <label>Status</label>
+    <select name="status" class="form-control">
+        <option value="draft">Draft</option>
+        <option value="published">Publish</option>
+    </select>
+    </div>
+
+     <div class="form-group">
+
+    <button type="submit" class="btn btn-primary">Save Blog</button>
+    <a href="/admin/blogs">Cancel</a>
+    </div>
+</form>
+</div>
+</div>

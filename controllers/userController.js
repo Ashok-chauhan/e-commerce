@@ -49,7 +49,7 @@ exports.registerUser = async (req, res) => {
         state,
         landmark,
         phone,
-      ]
+      ],
     );
     logger.info(`New user registred: ${email}`);
     res.redirect("/login");
@@ -62,9 +62,12 @@ exports.registerUser = async (req, res) => {
 exports.loginUser = async (req, res) => {
   const { email, password } = req.body;
   try {
-    const [rows] = await db.query("SELECT * FROM users WHERE email = ?", [
-      email,
-    ]);
+    const [rows] = await db.query(
+      "SELECT * FROM users WHERE email = ? AND status='active'",
+      [email],
+    );
+
+    req.flash("info", "Invalid credentials Or Account is not activated!");
     if (!rows.length) return res.redirect("/login");
 
     const valid = await bcrypt.compare(password, rows[0].password);
@@ -76,7 +79,7 @@ exports.loginUser = async (req, res) => {
       for (let item of req.session.cart) {
         await db.query(
           "INSERT INTO carts (user_id, product_id, quantity) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE quantity = quantity + VALUES(quantity)",
-          [rows[0].id, item.product_id, item.quantity]
+          [rows[0].id, item.product_id, item.quantity],
         );
       }
       // Clear session cart after merging
@@ -118,7 +121,7 @@ exports.addressSave = async (req, res) => {
       req.body;
     await db.query(
       `UPDATE users set address=? , locality=?, landmark=?, city=?, pincode=?, state=?, phone=? WHERE id=?`,
-      [address, locality, landmark, city, pincode, state, phone, id]
+      [address, locality, landmark, city, pincode, state, phone, id],
     );
     //res.send("done.");
     res.render("user/addressEditSuccess");

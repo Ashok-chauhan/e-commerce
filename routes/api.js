@@ -2,6 +2,12 @@ const express = require("express");
 const router = express.Router();
 const userController = require("../controllers/userController");
 const apiController = require("../controllers/apiController");
+/*
+// blog
+const blogRoutes = require("./routes/blogRoutes");
+const adminBlogRoutes = require("./routes/adminBlogRoutes");
+*/
+
 // Register + Login
 router.get("/", apiController.homePage);
 
@@ -27,6 +33,11 @@ router.get("/address/:uid", userController.addressEdit);
 router.post("/address", userController.addressSave);
 router.get("/paymentsuccess", userController.paymentSuccess);
 router.get("/category/:id", apiController.productsByCategory);
+// blogs
+/*
+app.use("/blogs", blogRoutes);
+app.use("/admin/blogs", adminBlogRoutes);
+*/
 
 // router.post("/checkout", apiController.checkout);
 
