@@ -224,7 +224,7 @@ const BlogRepository = {
 
   async getPublishedForSitemap() {
     const [rows] = await pool.execute(
-      `SELECT slug, updatete_at, published_at
+      `SELECT slug, updated_at, published_at
         FROM blogs
         WHERE status = 'published'
         AND published_at <= NOW()

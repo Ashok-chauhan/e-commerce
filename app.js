@@ -101,6 +101,8 @@ app.use("/api", require("./routes/api"));
 //blogs
 app.use("/blogs", blogRoutes);
 app.use("/admin/blogs", adminBlogRoutes);
+
+app.get("/blog-sitemap.xml", require("./controllers/blogController").sitemap);
 // Error Handling
 //#app.use(require("./middlewares/errorHandler"));
 

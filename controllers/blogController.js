@@ -1,4 +1,5 @@
 const BlogRepository = require("../repositories/blogRepository");
+const blogSitemapService = require("../services/blogSitemapService");
 
 const SITE_URL = (process.env.SITE_URL || "https://swagly.in").replace(
   /\/+$/,
@@ -151,5 +152,16 @@ exports.show = async (req, res) => {
   } catch (error) {
     console.error("Public blog article error:", error);
     res.status(500).send("Unable to load article.");
+  }
+};
+
+exports.sitemap = async (req, res) => {
+  try {
+    const xml = await blogSitemapService.generate();
+
+    res.type("application/xml").send(xml);
+  } catch (error) {
+    console.error("Blog sitemap error:", error);
+    res.status(500).send("Unable to generate blog sitemap.");
   }
 };
