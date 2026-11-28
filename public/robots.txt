@@ -10,3 +10,4 @@ Disallow: /register
 Disallow: /orders
 
 Sitemap: https://swagly.in/sitemap.xml
+Sitemap: https://swagly.in/blog-sitemap.xml
