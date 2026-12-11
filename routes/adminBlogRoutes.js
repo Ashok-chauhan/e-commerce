@@ -4,7 +4,7 @@ const router = express.Router();
 const adminBlogController = require("../controllers/adminBlogController");
 
 // CHANGE THIS IMPORT to your existing admin authentication middleware.
-//const isAdmin = require("../middleware/auth");
+//const isAdmin = require("../middlewares/auth");
 function isAdmin(req, res, next) {
   if (req.session.user?.email === "admin@swagly.com") {
     return next();

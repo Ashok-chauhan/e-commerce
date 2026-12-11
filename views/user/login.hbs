@@ -1,11 +1,26 @@
 
 <div class="col-md-4 mx-auto">
   <h2>Login</h2>
-  <h5 class="text-danger">{{info}}</h5>
+  <h5 id="info-msg" class="text-danger">{{info}}</h5>
+
+  <!-- 2. Hide the resend link/button by default -->
+<a href="/resend-verification" id="resend-link" style="display: none;">
+  Resend verification code
+</a>
+
+<script>
+  // 3. Read the rendered text and check for "email"
+  const infoText = document.getElementById("info-msg").textContent;
+
+  if (infoText.toLowerCase().includes("email")) {
+    document.getElementById("resend-link").style.display = "inline-block";
+  }
+</script>
+
 <form action="/login" method="POST">
   <div class="form-group">
-    <label for="exampleInputEmail1">Email address</label>
-    <input type="email" class="form-control" id="email" name="email" aria-describedby="emailHelp" placeholder="Enter email" required>
+    <label for="identifier">Email Or phone</label>
+    <input type="text" class="form-control" id="identifier" name="identifier" aria-describedby="emailHelp" placeholder="Enter email Or phone" required>
   
   </div>
   <div class="form-group">

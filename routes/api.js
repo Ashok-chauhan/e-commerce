@@ -1,44 +1,45 @@
 const express = require("express");
+const rateLimit = require("express-rate-limit");
 const router = express.Router();
-const userController = require("../controllers/userController");
 const apiController = require("../controllers/apiController");
-/*
-// blog
-const blogRoutes = require("./routes/blogRoutes");
-const adminBlogRoutes = require("./routes/adminBlogRoutes");
-*/
+const { authRequired } = require("../middlewares/apiAuth");
 
-// Register + Login
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+const resendLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 5 });
+
+// ---------- Public ----------
 router.get("/", apiController.homePage);
-
 router.get("/product/:slug", apiController.productDetails);
-
-router.get("/orders", apiController.viewOrders);
-
-router.get("/register", userController.registerPage);
-router.post("/register", userController.registerUser);
-router.get("/login", userController.loginPage);
-router.post("/login", userController.loginUser);
-
-// Logout
-router.get("/logout", userController.logoutUser);
-
-router.post("/cart/add", apiController.addToCart);
-router.get("/cart", apiController.viewCart);
-router.get("/cart/:id", apiController.deleteCart);
-
-router.post("/cart/plus", apiController.plus);
-router.post("/cart/minus", apiController.minus);
-router.get("/address/:uid", userController.addressEdit);
-router.post("/address", userController.addressSave);
-router.get("/paymentsuccess", userController.paymentSuccess);
 router.get("/category/:id", apiController.productsByCategory);
-// blogs
-/*
-app.use("/blogs", blogRoutes);
-app.use("/admin/blogs", adminBlogRoutes);
-*/
 
-// router.post("/checkout", apiController.checkout);
+// ---------- Auth ----------
+router.post("/register", authLimiter, apiController.registerUser);
+router.post("/login", authLimiter, apiController.loginUser);
+router.post(
+  "/resend-verification",
+  resendLimiter,
+  apiController.resendVerification,
+); // extra
+router.post("/logout", apiController.logoutUser);
+
+// ---------- Logged-in (Authorization: Bearer <token>) ----------
+router.get("/orders", authRequired, apiController.viewOrders);
+
+router.get("/cart", authRequired, apiController.viewCart);
+router.post("/cart/add", authRequired, apiController.addToCart);
+router.post("/cart/plus", authRequired, apiController.plus);
+router.post("/cart/minus", authRequired, apiController.minus);
+router.delete("/cart/:id", authRequired, apiController.deleteCart);
+
+router.get("/address/:uid", authRequired, apiController.addressEdit);
+router.post("/address", authRequired, apiController.addressSave);
+
+router.post("/checkout", authRequired, apiController.checkout); // extra: creates Razorpay order
+router.post("/paymentsuccess", authRequired, apiController.paymentSuccess); // verifies payment
 
 module.exports = router;
