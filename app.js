@@ -9,7 +9,7 @@ const db = require("./config/db");
 const app = express();
 const PORT = process.env.PORT || 3000;
 // Enable trust proxy so Express reads X-Forwarded-Proto
-app.set("trust proxy", false); //true (on production)
+app.set("trust proxy", true); //true (on production)
 
 // blog
 const blogRoutes = require("./routes/blogRoutes");
