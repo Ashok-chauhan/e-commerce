@@ -39,7 +39,7 @@ async function sendVerificationEmail(user) {
     "INSERT INTO email_verifications (user_id, token_hash, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? HOUR))",
     [user.id, sha256(token), TOKEN_TTL_HOURS],
   );
-  const link = `${APP_URL}/auth/verify-email?token=${token}`;
+  const link = `${APP_URL}/verify-email?token=${token}`;
   await mailer.sendMail({
     from: process.env.EMAIL_FROM,
     to: user.email,
