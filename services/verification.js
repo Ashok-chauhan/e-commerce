@@ -41,7 +41,7 @@ async function sendVerificationEmail(user) {
   );
   const link = `${APP_URL}/auth/verify-email?token=${token}`;
   await mailer.sendMail({
-    from: process.env.MAIL_FROM,
+    from: process.env.EMAIL_FROM,
     to: user.email,
     subject: "Verify your email address",
     text: `Hi ${user.name || ""},\n\nPlease verify your account (valid ${TOKEN_TTL_HOURS} hours):\n${link}\n\nIf you didn't sign up, ignore this email.`,
