@@ -10,7 +10,7 @@ const TOKEN_TTL_HOURS = 24;
 
 const mailer = nodemailer.createTransport({
   host: process.env.EMAIL_SERVICE,
-  port: Number(process.env.EMAIL_PORT || 587),
+  port: Number(process.env.EMAIL_PORT || 465),
   secure: process.env.SMTP_SECURE === "true",
   auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASSWORD },
 });
