@@ -37,6 +37,7 @@ router.post("/cart/minus", authRequired, apiController.minus);
 router.delete("/cart/:id", authRequired, apiController.deleteCart);
 
 router.get("/address/:uid", authRequired, apiController.addressEdit);
+router.get("/address", authRequired, apiController.addressEdit);
 router.post("/address", authRequired, apiController.addressSave);
 
 router.post("/checkout", authRequired, apiController.checkout); // extra: creates Razorpay order

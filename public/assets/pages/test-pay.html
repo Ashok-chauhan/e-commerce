@@ -1,0 +1,22 @@
+<button id="pay">Pay</button>
+<pre id="out"></pre>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  document.getElementById("pay").onclick = () => {
+    new Razorpay({
+      key: "rzp_test_RkIME8WBVEpo9W",
+      order_id: "order_UD1go4v1BdVwTy",
+      amount: 227838,
+      currency: "INR",
+      name: "Swagly",
+      prefill: {
+        name: "Parsuram",
+        email: "prasu9@tutamail.com",
+        contact: "+911234567891",
+      },
+      handler: (r) => {
+        document.getElementById("out").textContent = JSON.stringify(r, null, 2);
+      },
+    }).open();
+  };
+</script>
